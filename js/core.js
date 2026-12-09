@@ -1,4 +1,4 @@
-/* Bid & Build Game Night — shared engine: rooms, network, turns, auctions, votes, leaderboard. */
+/* Elaika & MD's Game Nights — shared engine: rooms, network, turns, auctions, votes, leaderboard. */
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -491,7 +491,7 @@ function renderResults(){
   showSec('results');
   $$('#results [data-copy]').forEach(b=>b.onclick=()=>copyText($('#pr'+b.dataset.copy).textContent,b));
   const ag=$('#againBtn');if(ag)ag.onclick=()=>act({t:'again'});
-  $('#homeBtn').onclick=()=>{if(confirm('Leave the game night?'))location.href=location.pathname};
+  $('#homeBtn').onclick=()=>{if(confirm('Leave game night?'))location.href=location.pathname};
   sfx.big();
 }
 function copyText(t,btn){

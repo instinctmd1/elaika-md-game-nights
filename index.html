@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bid & Build Game Night</title>
+<title>Elaika &amp; MD's Game Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a1224;--cream:#f6f0e4;--coral:#ff6b4a;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.15);--muted:rgba(246,240,228,.62);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root{--navy:#150c22;--cream:#f7efe6;--coral:#c9f55b;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.15);--muted:rgba(246,240,228,.62);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;background:var(--navy);color:var(--cream);overflow-x:hidden;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(160deg,#0a1224,#101c38 60%,#0a1224)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2a1640,#150c22 60%,#0e0818)}
 .bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:520px;height:520px;background:#24407f;left:-120px;top:-100px}
+.bg i:nth-child(1){width:520px;height:520px;background:#5b2a86;left:-120px;top:-100px}
 .bg i:nth-child(2){width:460px;height:460px;background:#f6f0e4;opacity:.12;right:-100px;top:20%;animation-delay:-6s}
-.bg i:nth-child(3){width:340px;height:340px;background:#ff6b4a;opacity:.16;left:35%;bottom:-140px;animation-delay:-11s}
+.bg i:nth-child(3){width:340px;height:340px;background:#c9f55b;opacity:.12;left:35%;bottom:-140px;animation-delay:-11s}
+h1,h2,.sold,.big,.gcard b,#roundTxt,.bigmode,.stats b,.bidline b,.sealbox b{font-family:'Bricolage Grotesque',-apple-system,system-ui,sans-serif}
+.page h1 em{font-style:normal;color:var(--coral);text-shadow:0 0 40px rgba(201,245,91,.35)}
+.gcard:hover:not(.on){border-color:rgba(201,245,91,.5)}
 @keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);box-shadow:0 20px 50px rgba(0,0,0,.28)}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.09);padding:12px 20px;border-radius:999px;transition:transform .3s var(--spring),background .2s,opacity .2s}
@@ -20,7 +25,7 @@ button:hover:not(:disabled){transform:translateY(-3px);background:rgba(255,255,2
 button:active:not(:disabled){transform:scale(.96)}
 button:disabled{opacity:.35;cursor:not-allowed}
 button.primary{background:var(--coral);color:var(--navy);border-color:transparent;font-weight:700}
-button.primary:hover:not(:disabled){background:#ff8366}
+button.primary:hover:not(:disabled){background:#d8ff7e}
 .hidden{display:none!important}
 small,.muted{color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
@@ -38,7 +43,7 @@ textarea{resize:vertical;min-height:64px}
 .bigmode{padding:30px 24px;border-radius:28px;text-align:left;font-size:20px;font-weight:700;line-height:1.3}
 .bigmode span{display:block;font-size:50px;margin-bottom:10px}
 .bigmode small{display:block;font-weight:400;font-size:15px;margin-top:6px}
-.bigmode.pulse{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.4)}
+.bigmode.pulse{border-color:var(--coral);box-shadow:0 0 0 3px rgba(201,245,91,.4)}
 .sec-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:34px 0 14px;font-weight:600}
 .gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .gcard{text-align:left;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.06)}
@@ -86,7 +91,7 @@ textarea{resize:vertical;min-height:64px}
 .plist{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 110px);overflow:auto}
 .pc{padding:10px 12px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;transition:transform .3s var(--spring),border-color .3s,box-shadow .3s,opacity .3s}
 .pc:hover{transform:translateX(3px)}
-.pc.turn{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,107,74,.45),0 0 30px rgba(255,107,74,.2)}
+.pc.turn{border-color:var(--coral);box-shadow:0 0 0 2px rgba(201,245,91,.45),0 0 30px rgba(201,245,91,.2)}
 .pc.out{opacity:.5}
 .pc.view{background:rgba(246,240,228,.14)}
 .pc .av{grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--cream);color:var(--navy);display:grid;place-items:center;font-weight:800}
@@ -182,8 +187,8 @@ a.btn{display:inline-block;text-decoration:none;color:inherit;border:1px solid v
 <div id="banner" class="banner hidden"></div>
 
 <main id="home" class="page">
-  <h1 class="rise">Bid <em>&amp;</em> Build<small>Game night</small></h1>
-  <p class="tag rise" style="animation-delay:.1s">Auction drafts, battles and guessing games for 2 to 8 players. Play online with a link while you’re on a call, or round one laptop.</p>
+  <h1 class="rise">Elaika <em>&amp;</em> MD’s<small>Game nights ✦</small></h1>
+  <p class="tag rise" style="animation-delay:.1s">Our game nights: auction drafts, battles and guessing games for 2 to 8 players. Play online with a link while you’re on a call, or round one laptop.</p>
   <div class="homegrid">
     <button class="bigmode glass rise" id="goOnline" style="animation-delay:.15s"><span>🌐</span>Play online<small>Make a room, send the link. Everyone plays on their own phone or laptop and can join any time.</small></button>
     <button class="bigmode glass rise" id="goPhys" style="animation-delay:.2s"><span>🪑</span>Play on this laptop<small>Everyone in the same room. Take turns on one screen.</small></button>
